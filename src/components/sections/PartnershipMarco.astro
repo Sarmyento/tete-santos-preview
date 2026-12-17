@@ -1,0 +1,68 @@
+---
+/**
+ * Bloco "Parceria com Marco Marques" da página Sobre.
+ * DESLIGADO em 17/12/2026 a pedido da Tetê (site.features.partnershipMarco = false).
+ * Para reativar: ver archive/parceria-marco/LEIAME.md.
+ */
+---
+
+<section class="section reveal">
+  <div class="container about-partnership">
+    <div>
+      <p class="eyebrow">Parceria</p>
+      <h2>Parceria com Marco Marques</h2>
+      <p>
+        Exclusividade também se constrói em rede. Por isso caminho ao lado de Marco Marques,
+        corretor reconhecido pela curadoria de oportunidades <em>off-market</em> no Centro-Sul
+        de Belo Horizonte e em Nova Lima — imóveis que raramente chegam às plataformas e
+        circulam pela confiança de quem tem olho clínico e tempo de mercado.
+      </p>
+      <p>
+        Essa parceria amplia o que posso oferecer a você: mais acesso a oportunidades
+        qualificadas, a mesma condução atenta e sem pressa, e a segurança de dois profissionais
+        que colocam a relação de confiança acima de qualquer transação.
+      </p>
+    </div>
+    <div class="about-partnership__video">
+      <video
+        controls
+        preload="metadata"
+        playsinline
+        poster="/videos/parceria-marco-marques-poster.jpg"
+        aria-label="Vídeo: Tetê Santos e Marco Marques sobre a parceria."
+        width="340"
+        height="604"
+      >
+        <source src="/videos/parceria-marco-marques-web.mp4" type="video/mp4" />
+        Seu navegador não suporta vídeo.
+      </video>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-partnership {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .about-partnership {
+      grid-template-columns: 1fr 340px;
+    }
+  }
+
+  .about-partnership__video {
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-partnership__video video {
+    max-width: 340px;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-card);
+  }
+</style>

@@ -25,6 +25,10 @@ export const site = {
   },
   region: 'Centro-Sul de Belo Horizonte e Nova Lima',
   services: ['Compra', 'Venda', 'Avaliação', 'Captação'] as const,
+  /** Chaves de seções opcionais. partnershipMarco: desligado em 17/12/2026 (ver archive/parceria-marco/LEIAME.md). */
+  features: {
+    partnershipMarco: false as boolean,
+  },
 } as const;
 
 export type SiteConfig = typeof site;
