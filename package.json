@@ -9,6 +9,7 @@
     "optimize:static": "node scripts/optimize-static-images.mjs",
     "prebuild": "node scripts/optimize-static-images.mjs && node scripts/fetch-listings.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/strip-private-feed-fields.mjs",
     "preview": "astro preview",
     "apply-brand": "node scripts/apply-brand.mjs",
     "check": "astro check"

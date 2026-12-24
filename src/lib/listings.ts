@@ -21,6 +21,8 @@ export interface Listing {
   image: string;
   images: string[];
   featured: boolean;
+  /** Captação própria (ausente no feed = própria). Só ordena no build: nunca renderizar. */
+  own: boolean;
   description: string;
   features: string[];
   amenities: string[];
@@ -71,6 +73,7 @@ function parseListings(xml: string): Listing[] {
       image,
       images,
       featured: getTag(block, 'featured') === 'true',
+      own: getTag(block, 'own') !== 'false',
       description: getTag(block, 'description'),
       features: featuresRaw ? featuresRaw.split('|').map((item) => item.trim()).filter(Boolean) : [],
       amenities: amenitiesRaw ? amenitiesRaw.split('|').map((item) => item.trim()).filter(Boolean) : [],
@@ -83,7 +86,8 @@ export function getListings(options?: { limit?: number; featuredOnly?: boolean }
   if (options?.featuredOnly) {
     listings = listings.filter((item) => item.featured);
   }
-  listings.sort((a, b) => b.priceValue - a.priceValue);
+  // Próprios primeiro; em cada grupo, preço decrescente.
+  listings.sort((a, b) => Number(b.own) - Number(a.own) || b.priceValue - a.priceValue);
   if (options?.limit) {
     listings = listings.slice(0, options.limit);
   }
