@@ -105,7 +105,8 @@ const lcpDesktopAvif = assetPath('/images/hero/tete-H8-hero-consultoria-bordo.av
       )
     }
 
-    <script type="application/ld+json" set:html={JSON.stringify(allLd)} />
+    {/* `<` escapado: um `</script>` vindo do feed do CRM não pode fechar a tag. */}
+    <script type="application/ld+json" set:html={JSON.stringify(allLd).replace(/</g, '\\u003c')} />
     <Tracking />
   </head>
   <body class:list={[{ 'page-overlay-header': headerOverlay }, bodyClass]}>
