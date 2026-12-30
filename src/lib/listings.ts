@@ -4,6 +4,8 @@ import { join, resolve } from 'node:path';
 export interface Listing {
   id: string;
   slug: string;
+  /** Códigos equivalentes (mesmo imóvel em outro cadastro). */
+  aliases: string[];
   title: string;
   street: string;
   neighborhood: string;
@@ -55,7 +57,9 @@ function parseListings(xml: string): Listing[] {
 
     return {
       id,
-      slug: id.toLowerCase(),
+      // A URL vem pronta e imutável do CRM; só o código vale para o mock de dev.
+      slug: getTag(block, 'permalink') || id.toLowerCase(),
+      aliases: getTag(block, 'aliases').split('|').map((item) => item.trim()).filter(Boolean),
       title: getTag(block, 'title'),
       street: getTag(block, 'street'),
       neighborhood: getTag(block, 'neighborhood'),

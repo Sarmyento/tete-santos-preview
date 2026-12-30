@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { listing } = Astro.props;
-const detailUrl = sitePath(`/imoveis/${listing.slug}`);
+const detailUrl = sitePath(`/${listing.slug}`);
 const fallbackImage = assetPath('/images/listings/fallback-property.svg');
 const imageSrc = listing.image;
 const isOptimizedCard = imageSrc.includes('-card.webp');

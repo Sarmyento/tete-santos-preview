@@ -20,7 +20,7 @@ const jsonLd = [
   itemListJsonLd(
     listings.map((listing) => ({
       name: listing.title,
-      url: new URL(sitePath(`/imoveis/${listing.slug}`), origin).href,
+      url: new URL(sitePath(`/${listing.slug}`), origin).href,
       image: listing.image.startsWith('http')
         ? listing.image
         : new URL(listing.image, origin).href,
