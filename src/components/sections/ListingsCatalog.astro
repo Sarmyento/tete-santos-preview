@@ -254,7 +254,7 @@ const { cities, neighborhoods, types } = getListingFilterOptions(listings);
     const remaining = visibleItems.length - shown;
     if (remaining > 0) {
       const nextBatch = Math.min(remaining, PAGE_SIZE);
-      loadMoreBtn.textContent = `Exibir mais ${nextBatch} imóvel${nextBatch === 1 ? '' : 'es'}`;
+      loadMoreBtn.textContent = `Exibir mais ${nextBatch} ${nextBatch === 1 ? 'imóvel' : 'imóveis'}`;
       loadMoreBtn.removeAttribute('hidden');
     } else {
       loadMoreBtn.setAttribute('hidden', '');
@@ -264,7 +264,7 @@ const { cities, neighborhoods, types } = getListingFilterOptions(listings);
   function updateCount(visible) {
     const shown = items.filter((item) => !item.hasAttribute('hidden')).length;
     if (countEl) {
-      countEl.textContent = `${visible} imóvel${visible === 1 ? '' : 'es'} encontrado${visible === 1 ? '' : 's'}${visible !== shown ? ` (exibindo ${shown})` : ''}`;
+      countEl.textContent = `${visible} ${visible === 1 ? 'imóvel' : 'imóveis'} encontrado${visible === 1 ? '' : 's'}${visible !== shown ? ` (exibindo ${shown})` : ''}`;
     }
     emptyEl?.toggleAttribute('hidden', visible > 0);
     gridEl?.toggleAttribute('hidden', visible === 0);
