@@ -11,7 +11,7 @@ let dir;
 
 before(() => {
   dir = mkdtempSync(join(tmpdir(), 'listings-own-'));
-  mkdirSync(join(dir, 'public', 'data'), { recursive: true });
+  mkdirSync(join(dir, '.cache'), { recursive: true });
   process.chdir(dir);
 });
 
@@ -26,7 +26,7 @@ function writeFeed(entries) {
       `<listing><id>${id}</id><price_value>${price}</price_value><featured>true</featured>${own}</listing>`,
   );
   writeFileSync(
-    join(dir, 'public', 'data', 'listings.xml'),
+    join(dir, '.cache', 'listings.xml'),
     `<listings>${items.join('')}</listings>`,
     'utf8',
   );

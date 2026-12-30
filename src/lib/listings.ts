@@ -29,7 +29,7 @@ export interface Listing {
 }
 
 function readXml(): string {
-  const path = resolve(process.cwd(), 'public/data/listings.xml');
+  const path = resolve(process.cwd(), '.cache/listings.xml');
   return readFileSync(path, 'utf8');
 }
 

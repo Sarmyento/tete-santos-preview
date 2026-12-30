@@ -1,8 +1,8 @@
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-const destinationPath = resolve(process.cwd(), 'public/data/listings.xml');
-const mockPath = resolve(process.cwd(), 'public/data/listings-mock.xml');
+const destinationPath = resolve(process.cwd(), '.cache/listings.xml');
+const mockPath = resolve(process.cwd(), 'data/listings-mock.xml');
 const feedUrl = process.env.LISTINGS_FEED_URL?.trim();
 
 /** Cloudflare Pages sets CF_PAGES=1. Never ship mock catalog from CI/prod builds. */
@@ -26,7 +26,7 @@ async function useMock(reason) {
 
   await ensureOutputDir();
   await copyFile(mockPath, destinationPath);
-  console.warn(`[listings] ${reason}. Using mock feed at public/data/listings-mock.xml.`);
+  console.warn(`[listings] ${reason}. Using mock feed at data/listings-mock.xml.`);
 }
 
 async function fetchRemoteFeed(url) {
@@ -48,7 +48,7 @@ async function fetchRemoteFeed(url) {
   await writeFile(destinationPath, xmlContent, 'utf8');
   const count = (xmlContent.match(/<listing>/g) || []).length;
   console.log(
-    `[listings] Feed fetched successfully to public/data/listings.xml (${count} listings).`,
+    `[listings] Feed fetched successfully to .cache/listings.xml (${count} listings).`,
   );
 }
 

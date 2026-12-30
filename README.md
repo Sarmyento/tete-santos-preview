@@ -88,7 +88,7 @@ Env de produção (CF Pages): `LISTINGS_FEED_URL`, `PUBLIC_WEB3FORMS_ACCESS_KEY`
 
 - Astro 7 · output estático · Motion LCW · Heritage Real
 - Avatar seed **42002** · hero H8/H17/H18
-- Listings: feed CRM via `LISTINGS_FEED_URL`; fallback `public/data/listings-mock.xml`
+- Listings: feed CRM via `LISTINGS_FEED_URL`; fallback `data/listings-mock.xml`; o XML fica em `.cache/` e nunca é publicado
 
 ## Pendente
 

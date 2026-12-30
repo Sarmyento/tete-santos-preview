@@ -1,0 +1,3 @@
+# Endereços antigos do feed: o Pages guarda o arquivo removido em cache por até 7 dias; a regra vale antes do cache.
+/data/listings.xml / 302
+/data/listings-mock.xml / 302
