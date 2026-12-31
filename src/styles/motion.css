@@ -133,6 +133,11 @@
   transition-duration: var(--motion-reveal);
 }
 
+/* Sem esta regra o deslocamento acima vence o .is-visible e os blocos ficam 28px sobre o que vem depois. */
+.page-listing-detail .reveal-stagger.is-visible > * {
+  transform: translateY(0);
+}
+
 .page-listing-detail .reveal-stagger.is-visible > *:nth-child(5) {
   transition-delay: 320ms;
 }
